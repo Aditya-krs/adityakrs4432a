@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ABCD Restaurant | Lucknow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{--primary:#b71c1c;--accent:#ffb300;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}
+body{background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80') center/cover fixed;color:#fff;}
+.hidden{display:none;}
+header{text-align:center;padding:80px 20px;background:rgba(0,0,0,0.6);}
+header h1{font-size:3rem;margin-bottom:10px;}
+header p{font-size:1.2rem;opacity:.9;}
+nav{position:sticky;top:0;background:rgba(0,0,0,0.85);display:flex;justify-content:center;gap:25px;padding:15px;z-index:100;flex-wrap:wrap;}
+nav a{color:#fff;text-decoration:none;font-weight:600;cursor:pointer;position:relative;margin:5px;}
+nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--accent);transition:.3s;}
+nav a:hover::after{width:100%;}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:40px;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;}
+.menu-item{position:relative;border-radius:15px;overflow:hidden;cursor:pointer;transition:.3s;}
+.menu-item img{width:100%;display:block;transition:.3s;}
+.menu-item:hover img{transform:scale(1.05);}
+.overlay{position:absolute;bottom:0;width:100%;background:rgba(0,0,0,0.6);color:#fff;text-align:center;padding:10px;}
+.overlay h3{margin:5px 0;font-size:1.1rem;}
+.overlay p{margin:0;color:var(--accent);font-weight:bold;}
+.dish-box{text-align:center;margin:auto;max-width:500px;}
+.dish-box img{width:100%;border-radius:15px;margin-bottom:15px;box-shadow:0 15px 35px rgba(0,0,0,.6);}
+.btn{padding:12px 25px;border:none;border-radius:30px;background:var(--accent);font-weight:700;cursor:pointer;transition:.3s;margin-top:15px;}
+.btn:hover{transform:scale(1.08);}
+.form{max-width:400px;margin:auto;}
+input, select{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:none;}
+.review-box{background:rgba(255,255,255,0.08);padding:20px;margin:15px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.5);}
+footer{text-align:center;padding:25px;background:rgba(0,0,0,.9);margin-top:50px;}
+@media(max-width:600px){header h1{font-size:2rem;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ABCD Restaurant</h1>
+  <p>Authentic Awadhi & North Indian Cuisine • Lucknow</p>
+</header>
+
+<nav>
+  <a onclick="showSection('home')">Home</a>
+  <a onclick="showSection('menu')">Menu</a>
+  <a onclick="showSection('chef')">Chef Specials</a>
+  <a onclick="showSection('hygiene')">Hygiene & Quality</a>
+  <a onclick="showSection('reviews')">Customer Reviews</a>
+  <a onclick="showSection('book')">Book a Table</a>
+  <a onclick="showSection('contact')">Contact Us</a>
+</nav>
+
+<section id="home">
+  <h2 class="section-title">Welcome to ABCD Restaurant</h2>
+  <p style="text-align:center;max-width:900px;margin:auto;font-size:1.1rem;">
+    Experience authentic Awadhi and North Indian cuisine at ABCD Restaurant in Lucknow. 
+    We bring you freshly prepared dishes using premium ingredients, cooked by our expert chefs. 
+    Enjoy our signature dishes like <strong>Paneer Butter Masala, Dal Makhani, Galouti Kabab, and Biryani</strong>. 
+    Perfect for dine-in, takeaway, and home delivery.  
+    Our passion is consistency, hygiene, and taste in every dish.
+  </p>
+</section>
+
+<section id="menu" class="hidden">
+  <h2 class="section-title">Our Menu</h2>
+  <div id="menuGrid" class="menu-grid"></div>
+</section>
+
+<section id="dish" class="hidden">
+  <div id="dishBox" class="dish-box"></div>
+</section>
+
+<section id="order" class="hidden">
+  <h2 class="section-title">Home Delivery (Demo)</h2>
+  <div class="form">
+    <input placeholder="Full Delivery Address">
+    <input placeholder="Phone Number">
+    <button class="btn" onclick="alert('Demo Order Received!');">Place Order</button>
+  </div>
+</section>
+
+<section id="chef" class="hidden">
+  <h2 class="section-title">Chef Specials</h2>
+  <div id="chefGrid" class="menu-grid"></div>
+</section>
+
+<section id="hygiene" class="hidden">
+  <h2 class="section-title">Hygiene & Quality</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;text-align:center;margin:20px;">
+    <div style="background:rgba(255,255,255,.08);padding:25px;border-radius:16px;">
+      <h3>Premium Ingredients</h3>
+      <p>Fresh vegetables, quality spices, carefully sourced ingredients.</p>
+    </div>
+    <div style="background:rgba(255,255,255,.08);padding:25px;border-radius:16px;">
+      <h3>Hygienic Kitchen</h3>
+      <p>FSSAI-aligned hygiene and safe food preparation practices.</p>
+    </div>
+    <div style="background:rgba(255,255,255,.08);padding:25px;border-radius:16px;">
+      <h3>Expert Chefs</h3>
+      <p>Specialists in authentic Awadhi and North Indian cuisine.</p>
+    </div>
+    <div style="background:rgba(255,255,255,.08);padding:25px;border-radius:16px;">
+      <h3>Customer First</h3>
+      <p>Consistent taste, quality service, and satisfaction guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="hidden">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div style="display:flex;overflow-x:auto;gap:15px;padding:20px;">
+    <div class="review-box">“Food is amazing, best in Lucknow!” – ⭐⭐⭐⭐⭐</div>
+    <div class="review-box">“Clean kitchen, great service.” – ⭐⭐⭐⭐⭐</div>
+    <div class="review-box">“Loved the Paneer Butter Masala!” – ⭐⭐⭐⭐⭐</div>
+    <div class="review-box">“Highly recommend ABCD Restaurant for family dining.” – ⭐⭐⭐⭐⭐</div>
+  </div>
+</section>
+
+<section id="book" class="hidden">
+  <h2 class="section-title">Book a Table</h2>
+  <div class="form">
+    <input placeholder="Full Name">
+    <input placeholder="Mobile Number">
+    <input type="date">
+    <input type="time">
+    <input placeholder="Number of Guests">
+    <button class="btn" onclick="alert('Demo Table Booking Submitted!');">Book Table</button>
+  </div>
+</section>
+
+<section id="contact" class="hidden">
+  <h2 class="section-title">Contact Us</h2>
+  <p style="text-align:center;max-width:800px;margin:auto;">
+    Reach out to ABCD Restaurant for reservations, home delivery inquiries, or feedback.
+  </p>
+  <div style="text-align:center;margin-top:25px;line-height:2">
+    <p><strong>📍 Location:</strong> Lucknow, Uttar Pradesh</p>
+    <p><strong>📞 Contact Number:</strong> XXX</p>
+    <p><strong>✉️ Email:</strong> info@abcdrestaurant.com</p>
+    <p><strong>⏰ Opening Hours:</strong> 11:00 AM – 11:00 PM (All Days)</p>
+  </div>
+</section>
+
+<footer>© 2026 ABCD Restaurant • Lucknow • All Rights Reserved</footer>
+
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const sections=['home','menu','dish','order','chef','hygiene','reviews','book','contact'];
+  window.showSection=id=>{sections.forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);};
+
+  const dishes = [
+{name:'Paneer Butter Masala', price:'₹220', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-CItyW_QpHOt7op41pzJnL6aQ0UNALnRRjA&s'},
+{name:'Veg Biryani', price:'₹230', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx_Uft5X_9JNr5Bco9pbDqJAqDPqvo-INgxQ&s'},
+{name:'Dal Makhani', price:'₹190', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnEqNdYhZ4XqmH32f4S5QKuVZCzSbiWP3n0A&s'},
+{name:'Malai Kofta', price:'₹225', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsT8TUD-NzEQeESGXCTvbEFMbcMp-heDW-Kw&s'},
+{name:'Paneer Tikka Masala', price:'₹240', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl62omILNjKP1YGDy3YhyMa5dOzUrjCuUHgA&s'},
+{name:'Butter Naan', price:'₹40', img:'https://images.pexels.com/photos/402f88c5bb44/pexels-photo-402f88c5bb44.jpeg'},
+{name:'Garlic Naan', price:'₹45', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScDP2axOYas5xGpIjCuLOnstPPlhJ3_79prQ&s'},
+{name:'Jeera Rice', price:'₹160', img:'https://quickspicy.com/wp-content/uploads/2025/09/jeera-rice-1.jpg'},
+{name:'Plain Rice', price:'₹140', img:'https://img.freepik.com/premium-photo/indian-food-chole-chawal-spicy-chickpea-curry-with-plain-rice-served-with-green-salad-selective-focus_466689-3109.jpg'},
+{name:'Mix Veg', price:'₹200', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWAtw4duqB57X3uqrAo00wortiCfAS1RoNDw&s'},
+{name:'Chole Masala', price:'₹195', img:'https://5.imimg.com/data5/SELLER/Default/2024/8/445026361/CQ/QH/XV/10794521/chole-masala.jpg'},
+{name:'Aloo Paratha', price:'₹90', img:'https://www.sanjanafeasts.co.uk/wp-content/uploads/2025/07/Boursin-Aloo-Paratha-735x1103.jpg.webp'},
+{name:'Veg Pulao', price:'₹180', img:'https://www.madhuseverydayindian.com/wp-content/uploads/2020/05/instant-pot-veg-pulao.jpg'},
+{name:'Matar Paneer', price:'₹205', img:'https://i0.wp.com/www.pepperdelight.com/wp-content/uploads/2018/08/pepper-delight-matter-paneer-2.jpg?w=1960&ssl=1'},
+{name:'Veg Fried Rice', price:'₹200', img:'https://www.whiskaffair.com/wp-content/uploads/2018/11/Vegetable-Fried-Rice-2-3.jpg'},
+{name:'Gulab Jamun', price:'₹90', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTekGwxsZ1t-btZIi94EpFc0z9iffl9JkD_uw&s'},
+{name:'Rasgulla', price:'₹85', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkIW8-FbGAo7HTwxn1he3x1bV2rUjnpr0bUw&s'}
+  ];
+
+  const menuGrid=document.getElementById('menuGrid');
+  const chefGrid=document.getElementById('chefGrid');
+  const dishBox=document.getElementById('dishBox');
+
+  dishes.forEach((d,i)=>{
+    const div=document.createElement('div');
+    div.className='menu-item';
+    div.innerHTML=`<img src='${d.img}' alt='${d.name}'><div class='overlay'><h3>${d.name}</h3><p>${d.price}</p></div>`;
+    div.addEventListener('click',()=>{
+      dishBox.innerHTML=`<img src='${d.img}' alt='${d.name}'><h2>${d.name}</h2><p style='color:var(--accent)'>${d.price}</p><button class='btn' onclick="showSection('order')">Order Now</button>`;
+      showSection('dish');
+    });
+    menuGrid.appendChild(div);
+
+    if(i<4){
+      const chefDiv=div.cloneNode(true);
+      const btn=document.createElement('button');
+      btn.className='btn';
+      btn.innerText='Order Now';
+      btn.addEventListener('click',()=>showSection('order'));
+      chefDiv.appendChild(btn);
+      chefGrid.appendChild(chefDiv);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
